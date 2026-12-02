@@ -2,29 +2,27 @@ import { CalendarClock, Headset, RefreshCw, ShieldCheck, WalletCards } from 'luc
 import { Action, Copy, asset } from './ui.jsx';
 import './upper-landing.css';
 
-const slogan = 'BEYOND RENT TOWARD MOBILITY';
+const slogan = 'SINERGI • A MEMBER OF ALETRA';
 
 function Hero() {
   return (
     <section className="upper-hero" aria-labelledby="upper-hero-title">
       <div className="upper-hero-copy">
         <p className="upper-hero-eyebrow">{slogan}</p>
-        <h1 id="upper-hero-title">
-          <Copy desktop="Dari rental menuju kepemilikan kendaraan." mobile="Dari rental menuju kepemilikan." />
-        </h1>
+        <h1 id="upper-hero-title">Beyond Rent, Toward Mobility.</h1>
         <p className="upper-hero-description">
           <Copy
-            desktop="Mulai dengan DP Rp5,5 juta dan setoran Rp455 ribu per hari selama 5 tahun—kendaraan kemudian menjadi milik mitra."
-            mobile="DP Rp5,5 juta, setoran Rp455 ribu per hari selama 5 tahun—kendaraan menjadi milik mitra."
+            desktop="Rental kendaraan, layanan transportasi, solusi armada listrik, dan program Drive to Own bersama Aletra L8 EV."
+            mobile="Rental, transportasi, armada listrik, dan program Drive to Own bersama Aletra L8 EV."
           />
         </p>
         <div className="upper-hero-actions">
-          <Action href="#gabung">Gabung Jadi Mitra</Action>
-          <Action href="#skema-mitra" variant="outline">Pelajari Skema</Action>
+          <Action href="#booking">Booking Sekarang</Action>
+          <Action href="#drive-to-own" variant="outline">Program Drive to Own</Action>
         </div>
         <p className="upper-hero-proof">
-          <strong>DP Rp5,5 Juta</strong>
-          <span>Rp455 Ribu / Hari &nbsp;•&nbsp; 5 Tahun</span>
+          <strong>Mulai Rp455 Ribu / Hari</strong>
+          <span>7 Kursi &nbsp;•&nbsp; Jarak Tempuh 540 km</span>
         </p>
       </div>
       <div className="upper-hero-visual">
@@ -35,12 +33,12 @@ function Hero() {
           <span className="upper-hero-wallet"><WalletCards aria-hidden="true" /></span>
           <div className="upper-hero-daily-copy">
             <strong><Copy desktop="Rp455 ribu / hari" tablet="Rp455 ribu/hari" mobile="Rp455 ribu/hari" /></strong>
-            <p><Copy desktop="Setoran selama 5 tahun" tablet="selama 5 tahun" mobile="setoran 5 tahun" /></p>
+            <p><Copy desktop="Sewa Aletra L8 EV" tablet="Sewa L8 EV" mobile="sewa L8 EV" /></p>
           </div>
         </div>
         <div className="upper-hero-deposit">
-          <strong>DP Rp5,5 Juta</strong>
-          <p><Copy desktop="Mulai kemitraan rent-to-own" tablet="Rp455 ribu/hari • 5 tahun" mobile="Rp455 ribu/hari • 5 tahun" /></p>
+          <strong>Drive to Own</strong>
+          <p><Copy desktop="DP Rp5,5 juta • kepemilikan 5 tahun" tablet="DP Rp5,5 juta • 5 tahun" mobile="DP Rp5,5 juta • 5 tahun" /></p>
         </div>
         <p className="upper-hero-model" aria-hidden="true">ALETRA L8 EV</p>
       </div>
@@ -63,14 +61,14 @@ function About() {
   return (
     <section id="tentang" className="upper-about" aria-labelledby="upper-about-title" tabIndex={-1}>
       <figure className="upper-about-visual">
-        <img src={asset('sinergi-driver-1.jpg')} alt="Pengemudi bersama Aletra L8 EV" loading="lazy" />
+        <img src={asset('sinergi-driver-1.jpg')} alt="Bagasi Aletra L8 EV memuat tujuh koper" loading="lazy" />
         <figcaption className="upper-about-range">
           <strong>Hingga 540 km</strong>
           <span><Copy desktop="jangkauan Aletra L8 EV" mobile="jangkauan L8 EV" /></span>
         </figcaption>
       </figure>
       <div className="upper-about-copy">
-        <p className="upper-about-eyebrow">{slogan}</p>
+        <p className="upper-about-eyebrow">ABOUT SINERGI</p>
         <h2 id="upper-about-title">
           <Copy
             desktop="Lebih dari rental, kami adalah mitra operasional transportasi."

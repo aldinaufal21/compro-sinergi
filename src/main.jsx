@@ -1,39 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Menu, X } from 'lucide-react';
+import { Menu, MessageCircle, X } from 'lucide-react';
 import { Action, asset } from './ui.jsx';
+import { email, website, whatsappDisplay, whatsappLink } from './content.js';
 import './site.css';
 import UpperLanding from './UpperLanding.jsx';
-import LowerLanding from './LowerLanding.jsx';
+import Mobility from './Mobility.jsx';
+import Experience from './Experience.jsx';
 
-const email = 'operasional@sinergi.aletra.id';
-const website = 'sinergi.aletra.id';
+const customerServiceLink = whatsappLink('Halo Sinergi, saya ingin bertanya tentang layanan Sinergi.');
 const navLinks = [
   ['Tentang', '#tentang'],
   ['Layanan', '#layanan'],
-  ['Skema Mitra', '#skema-mitra'],
+  ['Armada', '#armada'],
+  ['EV', '#ev'],
+  ['Drive to Own', '#drive-to-own'],
+  ['Korporat', '#korporat'],
   ['Kontak', '#kontak'],
 ];
 const companyLinks = [
-  ['Tentang Kami', '#tentang'],
-  ['Core Business', '#layanan'],
-  ['Keunggulan', '#keunggulan'],
+  ['Tentang Sinergi', '#tentang'],
+  ['Layanan', '#layanan'],
+  ['Armada', '#armada'],
+  ['EV Mobility', '#ev'],
 ];
-const contactLinks = [
-  ['Konsultasi', contactEmail('Konsultasi layanan Sinergi Aletra')],
-  ['Kemitraan', '#gabung'],
-  ['Layanan Pelanggan', contactEmail('Layanan pelanggan Sinergi Aletra')],
+const programLinks = [
+  ['Booking Online', '#booking'],
+  ['Drive to Own', '#drive-to-own'],
+  ['Kerja Sama Korporat', '#korporat'],
+  ['Testimoni', '#testimoni'],
 ];
-const tabletLinks = [...companyLinks.slice(0, 2), contactLinks[1], navLinks[3]];
-const partnership = {
-  title: 'Gabung Jadi Mitra',
-  description: 'Mulai dengan DP Rp5,5 juta dan setoran Rp455 ribu per hari selama 5 tahun. Hubungi tim operasional untuk informasi pendaftaran dan verifikasi mitra.',
-  subject: 'Pendaftaran mitra rent-to-own Aletra L8 EV',
-};
-
-function contactEmail(subject) {
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
-}
+const tabletLinks = [...companyLinks.slice(0, 3), ...programLinks.slice(0, 3)];
 
 function Brand({ footer = false }) {
   return (
@@ -90,7 +87,7 @@ function Header() {
       </button>
       <nav id="navigasi" className="site-nav" aria-label="Navigasi utama" data-open={open}>
         {navLinks.map(([label, href]) => <a key={href} href={href} onClick={navigate}>{label}</a>)}
-        <Action href="#gabung" onClick={navigate}>Gabung Mitra</Action>
+        <Action href="#booking" onClick={navigate}>Booking</Action>
       </nav>
     </header>
   );
@@ -109,19 +106,19 @@ function Footer() {
   const emailLink = <a href={`mailto:${email}`}>{email}</a>;
   const websiteLink = <a href={`https://${website}/`}>{website}</a>;
   return (
-    <footer id="kontak" className="site-footer" tabIndex={-1}>
+    <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-brand">
           <Brand footer />
-          <p className="footer-description">Rental kendaraan dan pengelolaan armada yang bergerak melampaui sewa menuju mobilitas dan kepemilikan.</p>
+          <p className="footer-description">Rental kendaraan, layanan transportasi, dan solusi mobilitas listrik yang bergerak melampaui sewa menuju kepemilikan.</p>
           <p className="footer-tagline">
-            Beyond Rent Toward Mobility<br />
+            Beyond Rent, Toward Mobility<br />
             {emailLink}<span className="footer-bullet">{'  •  '}</span><br className="footer-newline" />{websiteLink}
           </p>
         </div>
         <LinkGroup title="Perusahaan" links={companyLinks} className="footer-category" />
-        <LinkGroup title="Hubungi" links={contactLinks} className="footer-category" />
-        <LinkGroup title="Kontak" links={[[email, `mailto:${email}`], [website, `https://${website}/`]]} className="footer-contact" />
+        <LinkGroup title="Program" links={programLinks} className="footer-category" />
+        <LinkGroup title="Kontak" links={[[whatsappDisplay, customerServiceLink], [email, `mailto:${email}`], [website, `https://${website}/`]]} className="footer-contact" />
         <nav className="footer-tablet-nav" aria-label="Tautan perusahaan">
           {tabletLinks.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </nav>
@@ -136,49 +133,21 @@ function Footer() {
   );
 }
 
-function ContactDialog({ details, onClose }) {
-  const dialog = useRef(null);
-
-  useEffect(() => {
-    if (details && !dialog.current.open) dialog.current.showModal();
-  }, [details]);
-
-  return (
-    <dialog
-      className="contact-dialog"
-      ref={dialog}
-      aria-labelledby="dialog-title"
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) dialog.current.close();
-      }}
-    >
-      {details && (
-        <div className="dialog-content">
-          <button className="dialog-close" type="button" aria-label="Tutup" onClick={() => dialog.current.close()}>
-            <X aria-hidden="true" size={20} />
-          </button>
-          <h2 id="dialog-title">{details.title}</h2>
-          <p>{details.description}</p>
-          <Action href={contactEmail(details.subject ?? details.title)}>Hubungi lewat email</Action>
-        </div>
-      )}
-    </dialog>
-  );
-}
-
 function App() {
-  const [details, setDetails] = useState(null);
   return (
     <>
       <a className="skip-link" href="#isi-utama">Lewati ke konten utama</a>
       <Header />
       <main id="isi-utama" tabIndex={-1}>
         <UpperLanding />
-        <LowerLanding onJoin={() => setDetails(partnership)} onService={setDetails} />
+        <Mobility />
+        <Experience />
       </main>
       <Footer />
-      <ContactDialog details={details} onClose={() => setDetails(null)} />
+      <a className="floating-whatsapp" href={customerServiceLink} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Customer Service">
+        <MessageCircle aria-hidden="true" />
+        <span>Chat CS</span>
+      </a>
     </>
   );
 }

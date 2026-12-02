@@ -15,6 +15,18 @@ export function Copy({ desktop, tablet = desktop, mobile = tablet }) {
   );
 }
 
+export function SectionHead({ id, eyebrow, title, intro }) {
+  return (
+    <header className="section-head">
+      <div className="section-heading">
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 id={id}>{title}</h2>
+      </div>
+      {intro && <p className="section-intro">{intro}</p>}
+    </header>
+  );
+}
+
 export function Action({ href, variant = 'primary', className = '', children, ...props }) {
   const Element = href ? 'a' : 'button';
   return (
