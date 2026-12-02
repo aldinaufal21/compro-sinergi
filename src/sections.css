@@ -157,55 +157,6 @@
 
 .rate-list dd { font-size: 18px; }
 
-.booking-form {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 24px;
-  padding: 36px;
-  border-radius: 4px;
-  background: var(--white);
-  color: var(--ink);
-}
-
-.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.field > span { font-size: 13px; font-weight: 600; }
-.field--wide { grid-column: 1 / -1; }
-
-.field :is(input:not([type='range']), select, textarea) {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid #c7cecd;
-  border-radius: 4px;
-  background-color: var(--white);
-  color: var(--ink);
-  font: inherit;
-  font-size: 15px;
-}
-
-.field textarea { resize: vertical; }
-.field select {
-  padding-right: 42px;
-  appearance: none;
-  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23013437' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 18px;
-}
-.field :is(input, select, textarea):focus-visible { outline-offset: 1px; }
-.field input[type='range'] { width: 100%; accent-color: var(--teal); }
-
-.booking-summary {
-  display: grid;
-  grid-column: span 2;
-  gap: 6px;
-  padding: 18px 20px;
-  border-radius: 4px;
-  background: var(--light);
-}
-
-.booking-summary span { color: var(--muted); font-size: 12px; font-weight: 600; }
-.booking-summary strong { color: var(--teal); font-size: 28px; }
-.booking-summary small { color: var(--muted); font-size: 13px; line-height: 1.45; }
-.booking-submit { align-self: stretch; }
-
 .ev-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -399,8 +350,6 @@
   .vehicle-card { grid-template-columns: minmax(0, 1fr); }
   .vehicle-photo { min-height: 0; height: 380px; }
   .vehicle-body { padding: 36px; }
-  .booking-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .booking-submit { grid-column: 1 / -1; }
   .ev-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .drive { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .corporate-cta { flex-direction: column; align-items: flex-start; }
@@ -414,15 +363,13 @@
   .section-head h2 { font-size: 31px; }
   .section-intro { font-size: 14px; }
   .service-grid, .corporate-grid, .ev-grid, .testimonial-grid, .gallery, .check-list,
-  .booking-form, .drive-steps { grid-template-columns: minmax(0, 1fr); }
+  .drive-steps { grid-template-columns: minmax(0, 1fr); }
   .service-card, .ev-benefit, .ev-solution, .corporate-cta, .testimonial-invite { padding: 24px; }
   .vehicle-photo { height: 240px; }
   .vehicle-body { padding: 24px; }
   .vehicle-body h3 { font-size: 28px; }
   .rate-list { gap: 10px; }
   .rate-list dd { font-size: 15px; }
-  .booking-form { padding: 20px; }
-  .booking-summary { grid-column: auto; }
   .ev-stats dt { font-size: 26px; }
   .testimonial-invite { flex-direction: column; align-items: flex-start; }
   .card-actions .action { width: 100%; }

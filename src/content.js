@@ -92,18 +92,18 @@ export const gallery = [
 export const faqs = [
   {
     question: 'Bagaimana cara booking kendaraan?',
-    answer: 'Isi form Online Booking, lalu kirim detailnya ke WhatsApp Customer Service. Admin akan mengonfirmasi ketersediaan unit, rute, dan total biaya.',
+    answer: 'Klik tombol Booking via WhatsApp, lalu kirim layanan, tanggal, lokasi penjemputan, dan tujuan. Admin akan mengonfirmasi ketersediaan unit, rute, dan total biaya.',
   },
   {
     question: 'Berapa tarif sewa Aletra L8 EV?',
-    answer: 'Tarif mulai Rp455.000 per hari. Estimasi di form dihitung dari tarif harian dikali durasi; tarif mingguan, bulanan, dan biaya rute dikonfirmasi admin.',
+    answer: 'Tarif mulai Rp455.000 per hari. Tarif mingguan, bulanan, dan biaya rute dikonfirmasi admin melalui WhatsApp.',
   },
   {
     question: 'Apakah tersedia pilihan lepas kunci dan dengan driver?',
-    answer: 'Ya. Pilih opsi lepas kunci atau dengan driver saat mengisi form booking sewa kendaraan.',
+    answer: 'Ya. Sebutkan pilihan lepas kunci atau dengan driver saat booking melalui WhatsApp.',
   },
   {
-    question: 'Bagaimana cara mendaftar Drive to Own?',
+    question: 'Bagaimana cara mendaftar Rent to Own?',
     answer: 'Isi form calon mitra Sinergi. Setelah verifikasi, program dimulai dengan DP Rp5,5 juta dan setoran Rp455.000 per hari selama 5 tahun.',
   },
   {

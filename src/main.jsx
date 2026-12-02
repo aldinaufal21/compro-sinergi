@@ -14,7 +14,7 @@ const navLinks = [
   ['Layanan', '#layanan'],
   ['Armada', '#armada'],
   ['EV', '#ev'],
-  ['Drive to Own', '#drive-to-own'],
+  ['Rent to Own', '#rent-to-own'],
   ['Korporat', '#korporat'],
   ['Kontak', '#kontak'],
 ];
@@ -25,8 +25,7 @@ const companyLinks = [
   ['EV Mobility', '#ev'],
 ];
 const programLinks = [
-  ['Booking Online', '#booking'],
-  ['Drive to Own', '#drive-to-own'],
+  ['Rent to Own', '#rent-to-own'],
   ['Kerja Sama Korporat', '#korporat'],
   ['Testimoni', '#testimoni'],
 ];
@@ -87,7 +86,7 @@ function Header() {
       </button>
       <nav id="navigasi" className="site-nav" aria-label="Navigasi utama" data-open={open}>
         {navLinks.map(([label, href]) => <a key={href} href={href} onClick={navigate}>{label}</a>)}
-        <Action href="#booking" onClick={navigate}>Booking</Action>
+        <Action href={customerServiceLink} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Booking</Action>
       </nav>
     </header>
   );

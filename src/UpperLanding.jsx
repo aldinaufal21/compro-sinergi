@@ -1,5 +1,6 @@
 import { CalendarClock, Headset, RefreshCw, ShieldCheck, WalletCards } from 'lucide-react';
 import { Action, Copy, asset } from './ui.jsx';
+import { whatsappLink } from './content.js';
 import './upper-landing.css';
 
 const slogan = 'SINERGI • A MEMBER OF ALETRA';
@@ -12,13 +13,13 @@ function Hero() {
         <h1 id="upper-hero-title">Beyond Rent, Toward Mobility.</h1>
         <p className="upper-hero-description">
           <Copy
-            desktop="Rental kendaraan, layanan transportasi, solusi armada listrik, dan program Drive to Own bersama Aletra L8 EV."
-            mobile="Rental, transportasi, armada listrik, dan program Drive to Own bersama Aletra L8 EV."
+            desktop="Rental kendaraan, layanan transportasi, solusi armada listrik, dan program Rent to Own bersama Aletra L8 EV."
+            mobile="Rental, transportasi, armada listrik, dan program Rent to Own bersama Aletra L8 EV."
           />
         </p>
         <div className="upper-hero-actions">
-          <Action href="#booking">Booking Sekarang</Action>
-          <Action href="#drive-to-own" variant="outline">Program Drive to Own</Action>
+          <Action href={whatsappLink('Halo Sinergi, saya ingin booking kendaraan.')} target="_blank" rel="noopener noreferrer">Booking Sekarang</Action>
+          <Action href="#rent-to-own" variant="outline">Program Rent to Own</Action>
         </div>
         <p className="upper-hero-proof">
           <strong>Mulai Rp455 Ribu / Hari</strong>
@@ -37,7 +38,7 @@ function Hero() {
           </div>
         </div>
         <div className="upper-hero-deposit">
-          <strong>Drive to Own</strong>
+          <strong>Rent to Own</strong>
           <p><Copy desktop="DP Rp5,5 juta • kepemilikan 5 tahun" tablet="DP Rp5,5 juta • 5 tahun" mobile="DP Rp5,5 juta • 5 tahun" /></p>
         </div>
         <p className="upper-hero-model" aria-hidden="true">ALETRA L8 EV</p>
