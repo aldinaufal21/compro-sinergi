@@ -68,8 +68,8 @@ export const fleet = [
     id: 'aletra-l8',
     name: 'Aletra L8 EV',
     category: 'Medium Electric MPV',
-    image: 'sinergi-driver-2.jpg',
-    imageAlt: 'Aletra L8 EV putih tampak belakang',
+    image: 'aletra-l8-white.webp',
+    imageAlt: 'Aletra L8 EV putih tampak depan samping',
     dailyRate: 455_000,
     specs: [
       ['Kapasitas', '7 penumpang'],
@@ -84,9 +84,12 @@ export const fleet = [
 export const testimonials = [];
 
 export const gallery = [
-  { image: 'sinergi-heading.jpg', alt: 'Lampu depan Aletra L8 EV menyala di ruangan gelap', caption: 'Aletra L8 EV' },
+  { image: 'aletra-l8-white-front.webp', alt: 'Aletra L8 EV putih tampak depan', caption: 'Aletra L8 EV Silk White' },
+  { image: 'sinergi-heading.jpg', alt: 'Lampu depan Aletra L8 EV menyala di ruangan gelap', caption: 'Lampu LED khas Aletra' },
+  { image: 'aletra-l8-black-front.webp', alt: 'Aletra L8 EV hitam tampak depan', caption: 'Aletra L8 EV Onyx Black' },
   { image: 'sinergi-driver-1.jpg', alt: 'Bagasi Aletra L8 EV memuat tujuh koper', caption: 'Bagasi lega untuk perjalanan' },
-  { image: 'sinergi-driver-2.jpg', alt: 'Aletra L8 EV putih tampak belakang', caption: 'Medium Electric MPV 7 kursi' },
+  { image: 'aletra-l8-white.webp', alt: 'Aletra L8 EV putih tampak depan samping', caption: 'Medium Electric MPV 7 kursi' },
+  { image: 'sinergi-driver-2.jpg', alt: 'Aletra L8 EV putih tampak belakang', caption: 'Desain belakang L8 EV' },
 ];
 
 export const faqs = [

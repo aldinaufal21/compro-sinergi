@@ -9,7 +9,7 @@ import {
   Volume2,
   Wrench,
 } from 'lucide-react';
-import { Action, SectionHead, asset } from './ui.jsx';
+import { Action, CountUp, SectionHead, asset } from './ui.jsx';
 import { emailLink, fleet, formatRupiah, ownership, partnerFormUrl, services, whatsappLink } from './content.js';
 import './sections.css';
 
@@ -84,10 +84,10 @@ function Fleet() {
 }
 
 const evStats = [
-  ['540 km', 'Jarak tempuh (CLTC)'],
-  ['7 kursi', 'Medium Electric MPV'],
-  ['8 tahun', 'Garansi baterai / 500.000 km'],
-  ['160 km/jam', 'Kecepatan maksimum'],
+  [540, ' km', 'Jarak tempuh (CLTC)'],
+  [7, ' kursi', 'Medium Electric MPV'],
+  [8, ' tahun', 'Garansi baterai / 500.000 km'],
+  [160, ' km/jam', 'Kecepatan maksimum'],
 ];
 
 const evBenefits = [
@@ -102,15 +102,23 @@ function EvMobility() {
   return (
     <section id="ev" className="section ev" aria-labelledby="ev-title" tabIndex={-1}>
       <div className="ev-intro">
-        <SectionHead
-          id="ev-title"
-          eyebrow="EV MOBILITY SOLUTION"
-          title="Mobilitas listrik untuk individu dan perusahaan."
-          intro="Aletra L8 EV adalah Medium Electric MPV 7 kursi dengan kabin lega untuk perjalanan keluarga, bisnis, dan operasional armada."
-        />
-        <dl className="ev-stats">
-          {evStats.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}
-        </dl>
+        <div className="ev-summary">
+          <SectionHead
+            id="ev-title"
+            eyebrow="EV MOBILITY SOLUTION"
+            title="Mobilitas listrik untuk individu dan perusahaan."
+            intro="Aletra L8 EV adalah Medium Electric MPV 7 kursi dengan kabin lega untuk perjalanan keluarga, bisnis, dan operasional armada."
+          />
+          <dl className="ev-stats">
+            {evStats.map(([value, suffix, label]) => (
+              <div key={label}><dt><CountUp value={value} suffix={suffix} /></dt><dd>{label}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <figure className="ev-showcase">
+          <img src={asset('aletra-l8-black-front.webp')} alt="Aletra L8 EV hitam tampak depan" loading="lazy" width="1600" height="1064" />
+          <figcaption>Aletra L8 EV</figcaption>
+        </figure>
       </div>
       <div className="ev-grid">
         {evBenefits.map(({ icon: Icon, title, text }) => (
@@ -174,6 +182,13 @@ function DriveToOwn() {
           </Action>
         </div>
       </div>
+      <figure className="mitra-showcase">
+        <img src={asset('sinergi-mitra.webp')} alt="Kolase para mitra pengemudi Sinergi berfoto bersama kendaraan berpelat Sinergi" loading="lazy" width="1600" height="800" />
+        <figcaption>
+          <strong>100+ mitra</strong>
+          <span>Telah bergabung dengan SINERGI.</span>
+        </figcaption>
+      </figure>
     </section>
   );
 }

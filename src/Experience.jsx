@@ -49,7 +49,7 @@ function Testimonials() {
       <div className="gallery">
         {gallery.map(({ image, alt, caption }) => (
           <figure key={image}>
-            <img src={asset(image)} alt={alt} loading="lazy" />
+            <div className="gallery-frame"><img src={asset(image)} alt={alt} loading="lazy" /></div>
             <figcaption>{caption}</figcaption>
           </figure>
         ))}

@@ -29,7 +29,14 @@ function Hero() {
       <div className="upper-hero-visual">
         <span className="upper-hero-dot" aria-hidden="true" />
         <span className="upper-hero-halo" aria-hidden="true" />
-        <img className="upper-hero-vehicle" src={asset('aletra-cars-transparent.webp')} alt="Aletra L8 EV" fetchPriority="high" />
+        <img
+          className="upper-hero-vehicle"
+          src={asset('aletra-l8-hero-front.webp')}
+          alt="Aletra L8 EV putih tampak depan"
+          width="1170"
+          height="960"
+          fetchPriority="high"
+        />
         <div className="upper-hero-daily">
           <span className="upper-hero-wallet"><WalletCards aria-hidden="true" /></span>
           <div className="upper-hero-daily-copy">

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { Action, asset } from './ui.jsx';
 import { email, website, whatsappDisplay, whatsappLink } from './content.js';
+import { useScrollReveal } from './motion.js';
 import './site.css';
 import UpperLanding from './UpperLanding.jsx';
 import Mobility from './Mobility.jsx';
@@ -41,6 +42,7 @@ function Brand({ footer = false }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const header = useRef(null);
   const trigger = useRef(null);
 
@@ -63,6 +65,15 @@ function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 8);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   function navigate(event) {
     if (!open) return;
     const destination = document.getElementById(event.currentTarget.hash.slice(1));
@@ -71,7 +82,7 @@ function Header() {
   }
 
   return (
-    <header id="atas" className="site-header" ref={header}>
+    <header id="atas" className="site-header" ref={header} data-scrolled={scrolled}>
       <Brand />
       <button
         ref={trigger}
@@ -133,6 +144,7 @@ function Footer() {
 }
 
 function App() {
+  useScrollReveal();
   return (
     <>
       <a className="skip-link" href="#isi-utama">Lewati ke konten utama</a>
