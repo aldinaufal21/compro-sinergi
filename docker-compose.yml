@@ -1,9 +1,13 @@
 services:
   app:
     build: .
-    ports:
-      - "80:80"
     restart: unless-stopped
+    expose:
+      - "80"
     labels:
+      - "traefik.enable=true"
       - "traefik.http.routers.compro-sinergi.rule=Host(`sinergiarmadagrup.com`)"
-      - "traefik.http.routers.compro-sinergi-secure.rule=Host(`sinergiarmadagrup.com`)"
+      - "traefik.http.routers.compro-sinergi.entrypoints=websecure"
+      - "traefik.http.routers.compro-sinergi.tls=true"
+      - "traefik.http.routers.compro-sinergi.tls.certresolver=letsencrypt"
+      - "traefik.http.services.compro-sinergi.loadbalancer.server.port=80"
