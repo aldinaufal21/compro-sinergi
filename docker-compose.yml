@@ -4,3 +4,6 @@ services:
     ports:
       - "80:80"
     restart: unless-stopped
+    labels:
+      - "traefik.http.routers.compro-sinergi.rule=Host(`sinergiarmadagrup.com`)"
+      - "traefik.http.routers.compro-sinergi-secure.rule=Host(`sinergiarmadagrup.com`)"
