@@ -3,13 +3,10 @@ import { Action, Copy, asset } from './ui.jsx';
 import { whatsappLink } from './content.js';
 import './upper-landing.css';
 
-const slogan = 'SINERGI • A MEMBER OF ALETRA';
-
 function Hero() {
   return (
     <section className="upper-hero" aria-labelledby="upper-hero-title">
       <div className="upper-hero-copy">
-        <p className="upper-hero-eyebrow">{slogan}</p>
         <h1 id="upper-hero-title">Beyond Rent, Toward Mobility.</h1>
         <p className="upper-hero-description">
           <Copy
